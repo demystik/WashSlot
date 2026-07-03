@@ -35,7 +35,7 @@ final auth = AppAuthService();
 final GoRouter appRouter = GoRouter(
   initialLocation: '/first_onboarding_screen',
 
-  //This runs automatically every time you navigate or open the app
+  //This runs automatically every time you navigate / open the app
   redirect: (context, state) async {
 
     //User____________________________
