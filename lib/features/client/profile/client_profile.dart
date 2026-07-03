@@ -9,7 +9,7 @@ class ClientProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(title: Text("Profile"),),
       body: Column(
         children: [
           ElevatedButton(
@@ -22,7 +22,9 @@ class ClientProfile extends StatelessWidget {
           ),
            ElevatedButton(onPressed: (){
           FirebaseAuth.instance.signOut();
-          context.go(AppRouter.loginScreen);
+          if(context.mounted){
+            context.go(AppRouter.loginScreen);
+          }
           }, 
           child: Text("Logout"),),
         ],

@@ -8,6 +8,6 @@ class ClientServices extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(), body: Column(children: [ElevatedButton(onPressed: () => context.push(AppRouter.serviceProviderScreen), child: Text("service provider"))],),);
+      appBar: AppBar(title: Text("Service"),), body: Column(children: [ElevatedButton(onPressed: () => context.push(AppRouter.serviceProviderScreen), child: Text("service provider"))],),);
   }
 }

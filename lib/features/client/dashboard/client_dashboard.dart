@@ -8,8 +8,7 @@ class ClientDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.cyanAccent,
-      appBar: AppBar(),
+      appBar: AppBar(title: Text("Dashboard"),),
       body: Column(children: [
         ElevatedButton(onPressed: ()=> context.push(AppRouter.serviceProviderScreen), child: Text("service screen"),),
       ],),

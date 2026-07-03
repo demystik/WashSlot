@@ -8,6 +8,6 @@ class ClientBookings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(), body: Column(children: [ElevatedButton(onPressed: () => context.push(AppRouter.bookingDetailScreen), child: Text("booking detail"))],),);
+      appBar: AppBar(title: Text("Booking screen"),), body: Column(children: [ElevatedButton(onPressed: () => context.push(AppRouter.bookingDetailScreen), child: Text("booking detail"))],),);
   }
 }
