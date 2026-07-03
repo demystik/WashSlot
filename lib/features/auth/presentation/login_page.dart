@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:washslot/core/common/widgets/app_button.dart';
 import 'package:washslot/core/routes/app_router.dart';
+import 'package:washslot/core/services/user_services.dart';
 import 'package:washslot/core/theme/app_text_styles.dart';
 import 'package:washslot/features/auth/service/app_auth_service.dart';
-
-
 import '../../../core/common/widgets/app_card.dart';
 import '../../../core/common/widgets/app_text_field.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -29,21 +28,33 @@ class _LoginPageState extends State<LoginPage> {
   // Login Logic________________________
   Future<void> login () async{
     setState(()=> loading = true);
-      debugPrint("inside login");
-
     try {
-      await auth.signIn(
+      //Authenticate, check user credentials
+      final credentials = await auth.signIn(
         email: _emailCtrl.text.trim(), 
         password: _passCtrl.text.trim()
       );
-      // Navigate to dashboard______
+      // Get uid
+      final uid = credentials.user!.uid;
+      //Load firestore user
+      final appUser = await UserServices().getUserById(uid);
       if(!mounted) return;
-      context.go(AppRouter.adminDashboard);
+      //Navigate by role
+      switch (appUser.role) {
+        case "admin": context.go(AppRouter.adminDashboard);
+          break;
+        case "client" : context.go(AppRouter.clientDashboard);
+          break;
+        default: context.go(AppRouter.loginScreen);
+      }
     } on FirebaseAuthException catch (e) {
       if(!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? "Login Failed")));
+    } finally{
+      if(mounted) {
+        setState(()=> loading = false);
+        }
     }
-    setState(()=> loading = false);
   }
 
   @override
@@ -166,7 +177,6 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: loading ? null : () {
                       if (_formKey.currentState!.validate()) {
                         login();
-                        debugPrint("under login");
                       }
                     },
                   ),

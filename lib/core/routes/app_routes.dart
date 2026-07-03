@@ -1,7 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:washslot/core/routes/app_router.dart';
+import 'package:washslot/core/services/user_services.dart';
 import 'package:washslot/features/admin/admin_carwash_setup.dart';
 import 'package:washslot/features/admin/admin_manage_availability.dart';
 import 'package:washslot/features/admin/booking/admin_bookings.dart';
@@ -35,11 +35,13 @@ final auth = AppAuthService();
 final GoRouter appRouter = GoRouter(
   initialLocation: '/first_onboarding_screen',
 
+  //This runs automatically every time you navigate, open the app
   redirect: (context, state) async {
 
 
     //User____________________________
     final user = FirebaseAuth.instance.currentUser;
+    final userService = UserServices();
 
     final bool isLoggedIn = user != null;
     final aboutToLogin = state.matchedLocation == "/login_screen";
@@ -50,12 +52,8 @@ final GoRouter appRouter = GoRouter(
     String role = "guest";
 
     if(user != null){
-      final doc = await FirebaseFirestore.instance
-        .collection('users')
-        .doc(user.uid)
-        .get();
-
-      role = doc.data()?['role'] ?? 'user';
+      final fireUser = await userService.getUserById(user.uid);
+      role = fireUser.role;
     }
     // Not logged in trying protected route
     if(isProtected && !isLoggedIn && !aboutToLogin){
