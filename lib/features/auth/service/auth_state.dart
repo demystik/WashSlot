@@ -11,5 +11,3 @@ class AuthState {
   bool get isLoggedIn => firebaseUser != null;
   String get role => appUser?.role ?? "client";
 }
-
-

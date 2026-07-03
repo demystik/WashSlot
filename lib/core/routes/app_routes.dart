@@ -37,6 +37,7 @@ final GoRouter appRouter = GoRouter(
 
   //This runs automatically every time you navigate, open the app
   redirect: (context, state) async {
+
     //User____________________________
     final user = FirebaseAuth.instance.currentUser;
     final userService = UserServices();

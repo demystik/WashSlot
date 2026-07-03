@@ -20,11 +20,11 @@ class ClientProfile extends StatelessWidget {
             onPressed: () => context.push(AppRouter.privacyPolicy),
             child: Text("PrivacyPolicy"),
           ),
-           ElevatedButton(onPressed: (){
-          FirebaseAuth.instance.signOut();
-          if(context.mounted){
+           ElevatedButton(
+            onPressed: () async {
+          await FirebaseAuth.instance.signOut();
+          if(!context.mounted) return;
             context.go(AppRouter.loginScreen);
-          }
           }, 
           child: Text("Logout"),),
         ],
