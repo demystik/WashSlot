@@ -26,34 +26,39 @@ class _LoginPageState extends State<LoginPage> {
   final auth = AppAuthService();
 
   // Login Logic________________________
-  Future<void> login () async{
-    setState(()=> loading = true);
+  Future<void> login() async {
+    setState(() => loading = true);
     try {
       //Authenticate, check user credentials
       final credentials = await auth.signIn(
-        email: _emailCtrl.text.trim(), 
-        password: _passCtrl.text.trim()
+        email: _emailCtrl.text.trim(),
+        password: _passCtrl.text.trim(),
       );
       // Get uid
       final uid = credentials.user!.uid;
       //Load firestore user
       final appUser = await UserServices().getUserById(uid);
-      if(!mounted) return;
+      if (!mounted) return;
       //Navigate by role
       switch (appUser.role) {
-        case "admin": context.go(AppRouter.adminDashboard);
+        case "admin":
+          context.go(AppRouter.adminDashboard);
           break;
-        case "client" : context.go(AppRouter.clientDashboard);
+        case "client":
+          context.go(AppRouter.clientDashboard);
           break;
-        default: context.go(AppRouter.loginScreen);
+        default:
+          context.go(AppRouter.loginScreen);
       }
     } on FirebaseAuthException catch (e) {
-      if(!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? "Login Failed")));
-    } finally{
-      if(mounted) {
-        setState(()=> loading = false);
-        }
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.message ?? "Login Failed")));
+    } finally {
+      if (mounted) {
+        setState(() => loading = false);
+      }
     }
   }
 
@@ -82,37 +87,46 @@ class _LoginPageState extends State<LoginPage> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-
                   //Logo___________________________________________
-                  Image.asset("assets/logos/logo.png", width: logoSize,),
+                  Image.asset("assets/logos/logo.png", width: logoSize),
 
                   // ── Header ─────────────────────────────────
-                  Column(children: [
-
-                  Text('Welcome Back',
-                  textAlign: TextAlign.center,
-                   style: AppTextStyles.displayMedium.copyWith(fontWeight: FontWeight.bold),),
-                  const SizedBox(height: AppSpacing.xs),
-                  SizedBox(
-                    width: screenSize.width * 0.7,
-                    child: Text(
-                      'Access your account to book and track your car wash services.',
-                      textAlign: TextAlign.center,
-                      style: text.bodyMedium?.copyWith(
-                        color: colors.onSurface.withValues(alpha: 0.55),
+                  Column(
+                    children: [
+                      Text(
+                        'Welcome Back',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.displayMedium.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: AppSpacing.xs),
+                      SizedBox(
+                        width: screenSize.width * 0.7,
+                        child: Text(
+                          'Access your account to book and track your car wash services.',
+                          textAlign: TextAlign.center,
+                          style: text.bodyMedium?.copyWith(
+                            color: colors.onSurface.withValues(alpha: 0.55),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                    ],
                   ),
-                  const SizedBox(height: AppSpacing.xl),
-                  ],),
 
                   // ── Form Card ──────────────────────────────
                   AppCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Email Address", style: text.bodySmall?.copyWith(fontWeight: FontWeight.bold),),
-                        SizedBox(height: AppSpacing.sm,),
+                        Text(
+                          "Email Address",
+                          style: text.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: AppSpacing.sm),
                         AppTextField(
                           label: 'Email',
                           hint: 'you@example.com',
@@ -127,8 +141,13 @@ class _LoginPageState extends State<LoginPage> {
                               : 'Enter a valid email',
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        Text("Password", style: text.bodySmall?.copyWith(fontWeight: FontWeight.bold),),
-                        SizedBox(height: AppSpacing.sm,),
+                        Text(
+                          "Password",
+                          style: text.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: AppSpacing.sm),
                         AppTextField(
                           label: 'Password',
                           controller: _passCtrl,
@@ -174,11 +193,13 @@ class _LoginPageState extends State<LoginPage> {
                   // ── Submit ─────────────────────────────────
                   AppButton(
                     label: loading ? 'Loging in...' : 'Login',
-                    onPressed: loading ? null : () {
-                      if (_formKey.currentState!.validate()) {
-                        login();
-                      }
-                    },
+                    onPressed: loading
+                        ? null
+                        : () {
+                            if (_formKey.currentState!.validate()) {
+                              login();
+                            }
+                          },
                   ),
                   const SizedBox(height: AppSpacing.lg),
 
@@ -186,27 +207,32 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                    Container(
-                      height: 1,
-                      width: screenSize.width * 0.2,
-                      color: colors.secondary.withValues(alpha: 0.5),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                      child: Text("OR CONTINUE WITH", style: text.bodySmall,),
-                    ),
-                    Container(
-                      height: 1,
-                      width: screenSize.width * 0.2,
-                      color: colors.secondary.withValues(alpha: 0.5),
-                    ),
-                  ],),
+                      Container(
+                        height: 1,
+                        width: screenSize.width * 0.2,
+                        color: colors.secondary.withValues(alpha: 0.5),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                        ),
+                        child: Text("OR CONTINUE WITH", style: text.bodySmall),
+                      ),
+                      Container(
+                        height: 1,
+                        width: screenSize.width * 0.2,
+                        color: colors.secondary.withValues(alpha: 0.5),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: AppSpacing.lg),
 
-                //Google SignIn Button______________________________
-
-                AppButton(label: "Sign in with Google", onPressed: (){}, variant: AppButtonVariant.outlined,),
-
+                  //Google SignIn Button______________________________
+                  AppButton(
+                    label: "Sign in with Google",
+                    onPressed: () {},
+                    variant: AppButtonVariant.outlined,
+                  ),
 
                   // ── Register redirect ──────────────────────
                   const SizedBox(height: AppSpacing.xl),
